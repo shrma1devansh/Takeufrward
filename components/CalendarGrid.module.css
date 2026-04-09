@@ -1,0 +1,193 @@
+.wrapper {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  flex: 1;
+}
+
+/* ─── Day Headers ─── */
+.dayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--surface-container);
+  padding: 0 8px;
+}
+
+.dayHeader {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* ─── Grid ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 0;
+  padding: 8px;
+  gap: 4px;
+}
+
+/* ─── Cell ─── */
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-container-low);
+  transition: background 0.12s ease, transform 0.1s ease;
+  min-height: 90px;
+  text-align: left;
+  width: 100%;
+  position: relative;
+}
+
+.cell:hover {
+  background: var(--surface-container);
+  transform: scale(1.01);
+}
+
+.cell.otherMonth {
+  background: transparent;
+  opacity: 0.35;
+}
+
+.cell.otherMonth:hover {
+  background: var(--surface-container-low);
+  opacity: 0.6;
+}
+
+.cell.today .dateNum {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.cell.selected {
+  background: var(--primary-fixed);
+  outline: 1.5px solid var(--primary);
+}
+
+.cell.selected.today .dateNum {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ─── Date Number ─── */
+.dateNum {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Events ─── */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.eventChip {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.moreEvents {
+  font-size: 0.625rem;
+  color: var(--on-surface-variant);
+  padding: 1px 4px;
+}
+
+/* ─── Note lines ─── */
+.noteLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.noteLine {
+  height: 1px;
+  background: var(--outline-variant);
+  opacity: 0.2;
+  width: 100%;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .cell {
+    min-height: 60px;
+    padding: 6px 6px 4px;
+  }
+
+  .eventChip {
+    display: none;
+  }
+
+  /* Show event dot instead */
+  .events::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: block;
+  }
+
+  .grid {
+    gap: 2px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cell {
+    min-height: 44px;
+    padding: 4px;
+  }
+
+  .dateNum {
+    font-size: 0.75rem;
+    width: 22px;
+    height: 22px;
+  }
+
+  .cell.today .dateNum {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+
+  .noteLines {
+    display: none;
+  }
+}

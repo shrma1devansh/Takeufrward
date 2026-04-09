@@ -1,0 +1,368 @@
+/* ─── Outer wrap: spiral + card stacked ─── */
+.outerWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(480px, 95vw);
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.22)) drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
+
+/* ─── Spiral binding ─── */
+.spiral {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 0 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.ring {
+  width: 20px;
+  height: 28px;
+  border: 3px solid #b0b8c1;
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring::after {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 8px;
+  background: #c8d0d8;
+  border-radius: 6px 6px 0 0;
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ─── 3-D flip wrapper ─── */
+.card {
+  width: 100%;
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+/* Flip next (turn page forward) */
+.flipNext {
+  animation: flipNext 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Flip prev (turn page backward) */
+.flipPrev {
+  animation: flipPrev 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes flipNext {
+  0%   { transform: rotateX(0deg);   opacity: 1; }
+  45%  { transform: rotateX(-80deg); opacity: 0.6; }
+  50%  { transform: rotateX(80deg);  opacity: 0.5; }
+  100% { transform: rotateX(0deg);   opacity: 1; }
+}
+
+@keyframes flipPrev {
+  0%   { transform: rotateX(0deg);  opacity: 1; }
+  45%  { transform: rotateX(80deg); opacity: 0.6; }
+  50%  { transform: rotateX(-80deg); opacity: 0.5; }
+  100% { transform: rotateX(0deg);  opacity: 1; }
+}
+
+/* ─── Hero image ─── */
+.heroWrap {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Wave overlay at bottom of hero */
+.waveOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+}
+
+.waveSvg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.monthLabel {
+  position: absolute;
+  bottom: 8px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  color: #fff;
+}
+
+.yearNum {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+}
+
+.monthName {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* ─── Bottom section: notes + grid ─── */
+.bottom {
+  display: flex;
+  gap: 0;
+  background: #fff;
+  padding: 16px 16px 8px;
+}
+
+/* Notes column */
+.notesCol {
+  width: 110px;
+  flex-shrink: 0;
+  padding-right: 14px;
+  border-right: 1px solid #e0e4e8;
+  margin-right: 14px;
+}
+
+.notesTitle {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.notesContainer {
+  position: relative;
+  width: 100%;
+}
+
+.notesInput {
+  position: absolute;
+  inset: 0 -4px; /* Slight horizontal padding expansion */
+  padding: 0 4px; /* Visual padding for text */
+  width: calc(100% + 8px);
+  height: 100%;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: var(--font-family);
+  font-size: 0.6875rem; /* Matches gap/lines */
+  line-height: 9px; /* This causes exactly one line of text per drawn line (8px gap + 1px border) */
+  color: #333;
+  z-index: 2;
+  outline: none;
+  overflow: hidden;
+}
+
+/* Ensure placeholder styling handles the tiny line-height */
+.notesInput::placeholder {
+  color: #a0a8b0;
+  font-style: italic;
+  font-size: 0.6875rem;
+  line-height: 9px;
+  transform: translateY(1px); /* Slight bump for optical alignment */
+}
+
+.noteLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Add tiny top padding to align the first horizontal line with the first line of text */
+  padding-top: 8px;
+}
+
+.noteLine {
+  height: 1px;
+  background: #c8d0d8;
+  width: 100%;
+}
+
+/* Grid column */
+.gridCol {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Day labels */
+.dayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.dayLabel {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #888;
+  text-align: center;
+  padding: 2px 0;
+}
+
+/* Date grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #222;
+  border-radius: 50%;
+  transition: background 0.12s ease;
+}
+
+.cell:hover {
+  background: #e8f4fb;
+}
+
+.faded {
+  color: #bbb;
+}
+
+.sat {
+  color: #1a9fd4;
+}
+
+.sun {
+  color: #e05555;
+}
+
+.todayCell {
+  background: #1a9fd4;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.todayCell:hover {
+  background: #1588b5;
+}
+
+.selectedCell {
+  background: #d6eef8;
+  color: #1a9fd4;
+  font-weight: 600;
+}
+
+.inRangeCell {
+  background: #ebf6fb;
+  color: #1a9fd4;
+}
+
+/* ─── Navigation ─── */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 16px 14px;
+  background: #fff;
+  border-top: 1px solid #f0f2f4;
+}
+
+.navBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #555;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.navBtn:hover {
+  background: #e8f4fb;
+  color: #1a9fd4;
+}
+
+.todayBtn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a9fd4;
+  padding: 5px 18px;
+  border-radius: 99px;
+  border: 1.5px solid #1a9fd4;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.todayBtn:hover {
+  background: #1a9fd4;
+  color: #fff;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 520px) {
+  .outerWrap {
+    width: 98vw;
+  }
+
+  .heroWrap {
+    height: 160px;
+  }
+
+  .monthName {
+    font-size: 1.4rem;
+  }
+
+  .notesCol {
+    width: 80px;
+    padding-right: 10px;
+    margin-right: 10px;
+  }
+
+  .ring {
+    width: 15px;
+    height: 22px;
+  }
+
+  .spiral {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .notesCol {
+    display: none;
+  }
+
+  .bottom {
+    padding: 12px 12px 6px;
+  }
+
+  .heroWrap {
+    height: 130px;
+  }
+}

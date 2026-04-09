@@ -1,0 +1,229 @@
+.panel {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── Date Card ─── */
+.dateCard {
+  background: var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  color: var(--on-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-ambient);
+}
+
+.dateCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.dateNumber {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--on-primary);
+}
+
+.dateInfo {
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+}
+
+.dateMonth {
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.dateYear {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.todayBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.2);
+  color: var(--on-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+
+/* ─── Tip Card ─── */
+.tipCard {
+  background: var(--primary-fixed);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.tipLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.tipText {
+  font-size: 0.8125rem;
+  color: var(--on-primary-fixed);
+  line-height: 1.5;
+}
+
+/* ─── Section ─── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* ─── Deadlines ─── */
+.deadlineList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deadlineItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.1s ease;
+}
+
+.deadlineItem:hover {
+  transform: translateX(2px);
+}
+
+.deadlineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.deadlineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.deadlineLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deadlineTag {
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+  font-weight: 400;
+}
+
+/* ─── Notes ─── */
+.notesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.notesArea {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notesPlaceholder {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.noteLine {
+  height: 1px;
+  background: var(--outline-variant);
+  opacity: 0.3;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .panel {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dateCard {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .tipCard {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .section {
+    width: 100%;
+  }
+
+  .notesSection {
+    width: 100%;
+  }
+
+  .deadlineList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .deadlineList {
+    grid-template-columns: 1fr;
+  }
+}
